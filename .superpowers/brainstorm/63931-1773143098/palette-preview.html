@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palette Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e8e3d8; color: #2a2318; font-family: -apple-system, sans-serif; padding: 24px; }
+  h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; color: #2a2318; }
+  .subtitle { color: #9a907e; font-size: 13px; margin-bottom: 28px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .card {
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #ede8dd;
+  }
+  .card:hover { border-color: rgba(0,0,0,0.15); }
+  .card.selected { border-color: #c8432a; box-shadow: 0 0 0 1px #c8432a; }
+
+  .preview {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .overlay-text {
+    position: absolute; inset: 0;
+    display: flex; align-items: center;
+    padding: 32px; z-index: 2;
+    pointer-events: none;
+  }
+  .name { font-family: monospace; font-size: 16px; font-weight: 600; color: #2a2318; letter-spacing: 0.01em; }
+  .role { font-family: monospace; font-size: 11px; color: #9a907e; margin-top: 4px; }
+  .links { margin-top: 20px; }
+  .link { display: block; font-family: monospace; font-size: 11px; color: #7a7060; margin-top: 8px; }
+  .link span { color: #c8432a; }
+
+  .selected-badge {
+    display: none; position: absolute; top: 10px; right: 10px;
+    background: rgba(200,67,42,0.1); border: 1px solid rgba(200,67,42,0.3);
+    color: #c8432a; font-size: 9px; padding: 3px 8px; border-radius: 3px;
+    font-family: monospace; letter-spacing: 0.08em; z-index: 10;
+  }
+  .card.selected .selected-badge { display: block; }
+
+  .card-body { padding: 14px 16px 16px; border-top: 1px solid rgba(0,0,0,0.06); }
+  .card-body h3 { font-size: 13px; font-weight: 600; color: #3d3428; margin-bottom: 4px; }
+  .card-body p { font-size: 12px; color: #9a907e; line-height: 1.55; }
+
+  .swatch-row { display: flex; gap: 8px; margin-top: 8px; }
+  .swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); }
+
+  .indicator {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(200,67,42,0.1); border: 1px solid rgba(200,67,42,0.25);
+    color: #c8432a; font-size: 12px; padding: 8px 24px; border-radius: 20px;
+    font-family: monospace; opacity: 0; transition: opacity 0.3s;
+  }
+  .indicator.show { opacity: 1; }
+</style>
+</head>
+<body>
+<h2>Palette variations</h2>
+<p class="subtitle">Same halftone + color orb effect — different takes on the FM frequency palette</p>
+
+<div class="grid">
+
+  <!-- A: Cream + steel blue dots + rust orb -->
+  <div class="card" id="card-a" onclick="selectCard('a')">
+    <div class="preview">
+      <span class="selected-badge">SELECTED</span>
+      <canvas id="canvas-a"></canvas>
+      <div class="overlay-text">
+        <div>
+          <div class="name">your name</div>
+          <div class="role">builds things</div>
+          <div class="links">
+            <span class="link">product one <span>→</span></span>
+            <span class="link">open source <span>→</span></span>
+            <span class="link">blog <span>→</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Cream + Blue + Rust</h3>
+      <p>Exact FM reference. Warm cream field, steel blue halftone, rust orb bleeding through. Classic, warm, editorial.</p>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#ede8dd"></div>
+        <div class="swatch" style="background:#4a7cb5"></div>
+        <div class="swatch" style="background:#c8432a"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: Cream + dark ink dots + rust -->
+  <div class="card" id="card-b" onclick="selectCard('b')">
+    <div class="preview">
+      <span class="selected-badge">SELECTED</span>
+      <canvas id="canvas-b"></canvas>
+      <div class="overlay-text">
+        <div>
+          <div class="name">your name</div>
+          <div class="role">builds things</div>
+          <div class="links">
+            <span class="link">product one <span>→</span></span>
+            <span class="link">open source <span>→</span></span>
+            <span class="link">blog <span>→</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Cream + Ink + Rust</h3>
+      <p>Cream background, near-black halftone dots, rust accent. Higher contrast. Feels more like risograph print.</p>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#ede8dd"></div>
+        <div class="swatch" style="background:#2a2318"></div>
+        <div class="swatch" style="background:#c8432a"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: Dark navy + cream dots + rust -->
+  <div class="card" id="card-c" onclick="selectCard('c')">
+    <div class="preview">
+      <span class="selected-badge">SELECTED</span>
+      <canvas id="canvas-c"></canvas>
+      <div class="overlay-text">
+        <div>
+          <div class="name" style="color:#e8e3d8">your name</div>
+          <div class="role" style="color:#5a5040">builds things</div>
+          <div class="links">
+            <span class="link" style="color:#6a6050">product one <span style="color:#c8432a">→</span></span>
+            <span class="link" style="color:#6a6050">open source <span style="color:#c8432a">→</span></span>
+            <span class="link" style="color:#6a6050">blog <span style="color:#c8432a">→</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Dark + Cream Dots + Rust</h3>
+      <p>Inverted: deep navy/brown field, cream-colored halftone dots, rust glow. Darker but still earthy. Like old etchings.</p>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#1a1610"></div>
+        <div class="swatch" style="background:#e8dfc8"></div>
+        <div class="swatch" style="background:#c8432a"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D: Cream + blue dots + indigo orb (cooler) -->
+  <div class="card" id="card-d" onclick="selectCard('d')">
+    <div class="preview">
+      <span class="selected-badge">SELECTED</span>
+      <canvas id="canvas-d"></canvas>
+      <div class="overlay-text">
+        <div>
+          <div class="name">your name</div>
+          <div class="role">builds things</div>
+          <div class="links">
+            <span class="link">product one <span style="color:#5b4fcf">→</span></span>
+            <span class="link">open source <span style="color:#5b4fcf">→</span></span>
+            <span class="link">blog <span style="color:#5b4fcf">→</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>D — Cream + Blue + Indigo</h3>
+      <p>Cooler take: cream field, blue halftone, deep indigo orb. More digital, slightly electric. Less rustic than A.</p>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#ede8dd"></div>
+        <div class="swatch" style="background:#4a7cb5"></div>
+        <div class="swatch" style="background:#5b4fcf"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="indicator" id="indicator"></div>
+
+<script>
+function smoothNoise(x, y, t) {
+  return (
+    Math.sin(x * 1.3 + t * 0.7) * Math.cos(y * 0.9 + t * 0.5) +
+    Math.sin(x * 0.7 - y * 1.1 + t * 0.4) * 0.5 +
+    Math.cos(x * 2.1 + y * 1.7 + t * 0.3) * 0.3
+  ) / 1.8;
+}
+
+function makeHalftone(canvasId, opts) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+
+  function resize() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+
+  const S = opts.spacing || 11;
+
+  function draw() {
+    ctx.fillStyle = opts.bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const cols = Math.ceil(canvas.width / S) + 1;
+    const rows = Math.ceil(canvas.height / S) + 1;
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = c * S;
+        const y = r * S;
+        const nx = c / cols;
+        const ny = r / rows;
+        const n = smoothNoise(nx * 3.5, ny * 3, t);
+        const val = (n + 1) / 2;
+        const radius = val * S * 0.44;
+        if (radius < 0.35) continue;
+
+        // Orb color bleed
+        const orbX = opts.orbX + Math.sin(t * 0.35) * 0.18;
+        const orbY = opts.orbY + Math.cos(t * 0.28) * 0.22;
+        const dist = Math.sqrt((nx - orbX) ** 2 + (ny - orbY) ** 2);
+        const mix = Math.max(0, 1 - dist * opts.orbRadius);
+
+        // Interpolate between base dot color and orb color
+        const baseR = opts.dotRGB[0], baseG = opts.dotRGB[1], baseB = opts.dotRGB[2];
+        const orbR = opts.orbRGB[0], orbG = opts.orbRGB[1], orbB = opts.orbRGB[2];
+        const cr = Math.round(baseR + (orbR - baseR) * mix);
+        const cg = Math.round(baseG + (orbG - baseG) * mix);
+        const cb = Math.round(baseB + (orbB - baseB) * mix);
+        const alpha = opts.baseAlpha + val * opts.valAlpha;
+
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha})`;
+        ctx.fill();
+      }
+    }
+
+    t += 0.006;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// A: Cream + blue dots + rust orb
+makeHalftone('canvas-a', {
+  bg: '#ede8dd',
+  dotRGB: [74, 124, 181],    // steel blue
+  orbRGB: [200, 67, 42],     // rust
+  orbX: 0.72, orbY: 0.35, orbRadius: 2.8,
+  baseAlpha: 0.1, valAlpha: 0.65,
+  spacing: 11,
+});
+
+// B: Cream + ink dots + rust orb
+makeHalftone('canvas-b', {
+  bg: '#ede8dd',
+  dotRGB: [42, 35, 24],      // dark ink
+  orbRGB: [200, 67, 42],     // rust
+  orbX: 0.65, orbY: 0.4, orbRadius: 2.5,
+  baseAlpha: 0.08, valAlpha: 0.75,
+  spacing: 10,
+});
+
+// C: Dark + cream dots + rust orb
+makeHalftone('canvas-c', {
+  bg: '#1a1610',
+  dotRGB: [232, 223, 200],   // cream
+  orbRGB: [200, 67, 42],     // rust
+  orbX: 0.7, orbY: 0.38, orbRadius: 2.6,
+  baseAlpha: 0.08, valAlpha: 0.70,
+  spacing: 11,
+});
+
+// D: Cream + blue dots + indigo orb
+makeHalftone('canvas-d', {
+  bg: '#ede8dd',
+  dotRGB: [74, 124, 181],    // steel blue
+  orbRGB: [91, 79, 207],     // indigo
+  orbX: 0.68, orbY: 0.32, orbRadius: 2.7,
+  baseAlpha: 0.1, valAlpha: 0.65,
+  spacing: 11,
+});
+
+let selected = null;
+function selectCard(id) {
+  if (selected) document.getElementById('card-' + selected).classList.remove('selected');
+  selected = id;
+  document.getElementById('card-' + id).classList.add('selected');
+  const names = { a: 'A — Cream + Blue + Rust', b: 'B — Cream + Ink + Rust', c: 'C — Dark + Cream + Rust', d: 'D — Cream + Blue + Indigo' };
+  const ind = document.getElementById('indicator');
+  ind.textContent = 'Selected: ' + names[id];
+  ind.classList.add('show');
+  fetch('/__event', { method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({type:'click', choice: id, text: names[id], timestamp: Date.now()})
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
