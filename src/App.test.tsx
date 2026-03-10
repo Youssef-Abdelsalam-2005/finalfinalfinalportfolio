@@ -24,7 +24,6 @@ describe('App', () => {
 
   it('renders the content panel', () => {
     render(<App />)
-    // Identity name — update this to your real name
-    expect(screen.getByText(/your name/i)).toBeTruthy()
+    expect(screen.getByText(/youssef bannona/i)).toBeTruthy()
   })
 })

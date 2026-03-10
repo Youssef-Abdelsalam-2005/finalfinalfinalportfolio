@@ -7,21 +7,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'project-one',
-    description: 'Short description of what this is and who it is for',
+    name: 'Kejue',
+    description: 'AI-powered call center platform — modern software replacing legacy telephony infrastructure',
     tag: 'PRODUCT',
-    url: 'https://example.com',
+    url: 'https://kejue.co',
   },
   {
-    name: 'oss-library',
-    description: 'What problem it solves in one sentence',
+    name: 'Chorus AI',
+    description: 'Voice AI for real-time conversations — natural, low-latency voice agents at scale',
+    tag: 'PRODUCT',
+    url: 'https://chorus-ai.co',
+  },
+  {
+    name: 'Relay',
+    description: 'Open source AI coding agent you can run locally — powered by Claude and OpenRouter',
     tag: 'OSS',
-    url: 'https://github.com/you/oss-library',
-  },
-  {
-    name: 'another-thing',
-    description: 'A sentence about this project',
-    tag: 'PRODUCT',
-    url: 'https://example.com/another',
+    url: 'https://relay.bannona.site',
   },
 ]
