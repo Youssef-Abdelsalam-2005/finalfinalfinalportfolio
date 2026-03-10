@@ -42,7 +42,7 @@ export default function App() {
               tagline="builds things"
             />
           </div>
-          <div className="animate-in" style={{ animationDelay: '220ms' }}>
+          <div>
             <ProjectList projects={projects} />
           </div>
         </div>

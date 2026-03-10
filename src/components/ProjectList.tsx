@@ -1,6 +1,7 @@
+import type { CSSProperties } from 'react'
 import type { Project } from '../data/projects'
 
-const TAG_STYLES: Record<Project['tag'], React.CSSProperties> = {
+const TAG_STYLES: Record<Project['tag'], CSSProperties> = {
   PRODUCT: {
     background: 'rgba(200, 67, 42, 0.10)',
     color: '#c8432a',
@@ -34,7 +35,7 @@ export default function ProjectList({ projects }: Props) {
             color: 'inherit',
             animationDelay: `${300 + i * 60}ms`,
           }}
-          className="project-row"
+          className="project-row animate-in"
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{
