@@ -15,7 +15,7 @@ export default function App() {
           <div className="animate-in" style={{ animationDelay: '100ms' }}>
             <Identity
               name="Youssef Bannona"
-              tagline="makes things"
+              tagline="does things idk"
             />
           </div>
           <div>
