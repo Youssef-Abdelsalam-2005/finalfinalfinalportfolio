@@ -12,6 +12,11 @@ const TAG_STYLES: Record<Project['tag'], CSSProperties> = {
     color: '#4a7cb5',
     border: '1px solid rgba(74, 124, 181, 0.25)',
   },
+  STARTUP: {
+    background: 'rgba(42, 35, 24, 0.07)',
+    color: '#5a5040',
+    border: '1px solid rgba(42, 35, 24, 0.18)',
+  },
 }
 
 type Props = {

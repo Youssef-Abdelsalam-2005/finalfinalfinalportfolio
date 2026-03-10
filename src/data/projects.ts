@@ -1,7 +1,7 @@
 export type Project = {
   name: string
   description: string
-  tag: 'PRODUCT' | 'OSS'
+  tag: 'PRODUCT' | 'OSS' | 'STARTUP'
   url: string
 }
 
@@ -9,7 +9,7 @@ export const projects: Project[] = [
   {
     name: 'Kejue',
     description: 'AI-powered call center platform — modern software replacing legacy telephony infrastructure',
-    tag: 'PRODUCT',
+    tag: 'STARTUP',
     url: 'https://kejue.co',
   },
   {

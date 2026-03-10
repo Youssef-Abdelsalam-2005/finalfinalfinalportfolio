@@ -13,7 +13,7 @@ describe('projects data', () => {
       expect(p.name.length).toBeGreaterThan(0)
       expect(typeof p.description).toBe('string')
       expect(p.description.length).toBeGreaterThan(0)
-      expect(['PRODUCT', 'OSS']).toContain(p.tag)
+      expect(['PRODUCT', 'OSS', 'STARTUP']).toContain(p.tag)
       expect(typeof p.url).toBe('string')
       expect(p.url.length).toBeGreaterThan(0)
     }
