@@ -6,7 +6,7 @@
 
 **Architecture:** Vite + React + TypeScript SPA. A fixed full-viewport canvas runs the animation loop independently. React renders the content layer (identity + project list) on top. No routing, no backend.
 
-**Tech Stack:** Vite, React 18, TypeScript, Vitest, React Testing Library, Cloudflare Pages (wrangler)
+**Tech Stack:** Vite, React 18, TypeScript, Vitest, React Testing Library, Cloudflare Pages (wrangler), Zodiak Light (via Fontshare CDN)
 
 ---
 
@@ -104,7 +104,36 @@ git commit -m "chore: scaffold Vite + React + TS project with Vitest"
 - Modify: `src/styles/index.css` (rename from `src/index.css`)
 - Modify: `src/main.tsx`
 
-- [ ] **Step 1: Create global CSS**
+- [ ] **Step 1: Add Zodiak font to index.html**
+
+In `index.html`, add inside `<head>`:
+
+```html
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@300&display=swap">
+```
+
+Full `index.html` should look like:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@300&display=swap">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+- [ ] **Step 2: Create global CSS**
 
 Create `src/styles/index.css`:
 
@@ -123,12 +152,19 @@ html, body, #root {
 
 body {
   background: #ede8dd;
-  font-family: 'Courier New', 'Menlo', 'Consolas', monospace;
+  /* Zodiak Light for editorial serif feel; monospace as fallback */
+  font-family: 'Zodiak', 'Times New Roman', Georgia, serif;
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Monospace utility class — used for tags and descriptions */
+.mono {
+  font-family: 'Courier New', 'Menlo', 'Consolas', monospace;
 }
 ```
 
-- [ ] **Step 2: Update main.tsx to import new CSS path**
+- [ ] **Step 4: Update main.tsx to import new CSS path**
 
 Replace `src/main.tsx`:
 
@@ -145,13 +181,13 @@ createRoot(document.getElementById('root')!).render(
 )
 ```
 
-- [ ] **Step 3: Delete generated boilerplate**
+- [ ] **Step 5: Delete generated boilerplate**
 
 ```bash
 rm -f src/App.css src/assets/react.svg public/vite.svg src/index.css
 ```
 
-- [ ] **Step 4: Stub App.tsx**
+- [ ] **Step 6: Stub App.tsx**
 
 Replace `src/App.tsx`:
 
@@ -626,19 +662,20 @@ export default function Identity({ name, tagline }: Props) {
   return (
     <div style={{ marginBottom: '2rem' }}>
       <div style={{
-        fontFamily: 'inherit',
-        fontSize: '16px',
-        fontWeight: 700,
+        fontFamily: "'Zodiak', 'Times New Roman', Georgia, serif",
+        fontSize: '22px',
+        fontWeight: 300,
         color: '#1e1a14',
-        letterSpacing: '0.01em',
+        letterSpacing: '-0.01em',
       }}>
         {name}
       </div>
       <div style={{
-        fontFamily: 'inherit',
+        fontFamily: "'Courier New', 'Menlo', 'Consolas', monospace",
         fontSize: '11px',
         color: '#a09080',
-        marginTop: '4px',
+        marginTop: '6px',
+        letterSpacing: '0.02em',
       }}>
         {tagline}
       </div>
@@ -770,10 +807,11 @@ export default function ProjectList({ projects }: Props) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{
-              fontFamily: 'inherit',
-              fontSize: '12px',
-              fontWeight: 600,
+              fontFamily: "'Zodiak', 'Times New Roman', Georgia, serif",
+              fontSize: '14px',
+              fontWeight: 300,
               color: '#2a2318',
+              letterSpacing: '-0.01em',
             }}>
               {project.name}
             </span>
