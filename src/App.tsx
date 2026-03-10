@@ -8,42 +8,36 @@ export default function App() {
     <>
       <HalftoneCanvas />
 
-      {/* Full-viewport content layer */}
-      <div style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 1,
-        display: 'flex',
-        alignItems: 'center',
-      }}>
-        {/* Frosted panel — left side, feathers right */}
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          right: '40%',
-          background: 'rgba(237, 232, 221, 0.82)',
-          backdropFilter: 'blur(2px)',
-          WebkitBackdropFilter: 'blur(2px)',
-          WebkitMaskImage: 'linear-gradient(to right, black 65%, transparent 100%)',
-          maskImage: 'linear-gradient(to right, black 65%, transparent 100%)',
-        }} />
+      <div className="content-layer">
+        <div className="frosted-panel" />
 
-        {/* Text content */}
-        <div style={{
-          position: 'relative',
-          zIndex: 2,
-          padding: '0 48px',
-          width: '100%',
-          maxWidth: '520px',
-        }}>
+        <div className="content-text">
           <div className="animate-in" style={{ animationDelay: '100ms' }}>
             <Identity
               name="Youssef Bannona"
-              tagline="builds products"
+              tagline="makes things"
             />
           </div>
           <div>
             <ProjectList projects={projects} />
+          </div>
+          <div className="social-links animate-in" style={{ animationDelay: '520ms' }}>
+            <a
+              href="https://github.com/Youssef-Abdelsalam-2005"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-link"
+            >
+              github
+            </a>
+            <a
+              href="https://www.linkedin.com/in/yxa/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-link"
+            >
+              linkedin
+            </a>
           </div>
         </div>
       </div>

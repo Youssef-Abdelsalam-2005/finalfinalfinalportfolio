@@ -21,6 +21,67 @@ body {
   font-family: 'Courier New', 'Menlo', 'Consolas', monospace;
 }
 
+/* Layout */
+.content-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.frosted-panel {
+  position: absolute;
+  inset: 0;
+  right: 40%;
+  background: rgba(237, 232, 221, 0.82);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to right, black 65%, transparent 100%);
+  mask-image: linear-gradient(to right, black 65%, transparent 100%);
+}
+
+.content-text {
+  position: relative;
+  z-index: 2;
+  padding: 0 48px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.social-links {
+  margin-top: 20px;
+  display: flex;
+  gap: 14px;
+}
+
+.social-link {
+  font-family: 'Courier New', 'Menlo', 'Consolas', monospace;
+  font-size: 10px;
+  color: #a09080;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 150ms ease;
+}
+
+.social-link:hover {
+  color: #c8432a;
+}
+
+@media (max-width: 640px) {
+  .frosted-panel {
+    right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: rgba(237, 232, 221, 0.92);
+  }
+
+  .content-text {
+    padding: 0 28px;
+    max-width: 100%;
+  }
+}
+
 /* Fade-in + slide-up entrance */
 @keyframes fadeUp {
   from {

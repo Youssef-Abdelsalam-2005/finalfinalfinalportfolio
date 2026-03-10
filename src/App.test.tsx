@@ -24,6 +24,6 @@ describe('App', () => {
 
   it('renders the content panel', () => {
     render(<App />)
-    expect(screen.getByText(/youssef bannona/i)).toBeTruthy()
+    expect(screen.getByText('Youssef Bannona')).toBeTruthy()
   })
 })

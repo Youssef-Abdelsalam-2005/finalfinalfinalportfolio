@@ -8,19 +8,19 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'Kejue',
-    description: 'AI-powered call center platform — modern software replacing legacy telephony infrastructure',
+    description: 'AI-powered call center platform',
     tag: 'STARTUP',
     url: 'https://kejue.co',
   },
   {
-    name: 'Chorus AI',
-    description: 'Voice AI for real-time conversations — natural, low-latency voice agents at scale',
+    name: 'Chorus',
+    description: 'Voice AI for real-time conversations',
     tag: 'PRODUCT',
     url: 'https://chorus-ai.co',
   },
   {
     name: 'Relay',
-    description: 'Open source AI coding agent you can run locally — powered by Claude and OpenRouter',
+    description: 'Open source AI coding agent you can run locally',
     tag: 'OSS',
     url: 'https://relay.bannona.site',
   },
