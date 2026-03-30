@@ -1,4 +1,4 @@
-import HalftoneCanvas from './components/HalftoneCanvas'
+import AsciiCanvas from './components/AsciiCanvas'
 import Identity from './components/Identity'
 import ProjectList from './components/ProjectList'
 import { projects } from './data/projects'
@@ -6,7 +6,7 @@ import { projects } from './data/projects'
 export default function App() {
   return (
     <>
-      <HalftoneCanvas />
+      <AsciiCanvas />
 
       <div className="content-layer">
         <div className="frosted-panel" />

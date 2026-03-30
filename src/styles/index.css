@@ -12,8 +12,8 @@ html, body, #root {
 
 body {
   background: #ede8dd;
-  font-family: 'Zodiak', 'Times New Roman', Georgia, serif;
-  font-weight: 300;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -56,11 +56,12 @@ body {
 }
 
 .social-link {
-  font-family: 'Courier New', 'Menlo', 'Consolas', monospace;
-  font-size: 10px;
-  color: #a09080;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #9a907e;
   text-decoration: none;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
   transition: color 150ms ease;
 }
 

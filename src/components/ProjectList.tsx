@@ -44,9 +44,9 @@ export default function ProjectList({ projects }: Props) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{
-              fontFamily: "'Zodiak', 'Times New Roman', Georgia, serif",
-              fontSize: '14px',
-              fontWeight: 300,
+              fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+              fontSize: '13px',
+              fontWeight: 500,
               color: '#2a2318',
               letterSpacing: '-0.01em',
             }}>

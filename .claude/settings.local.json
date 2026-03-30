@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(for dir:*)",
+      "Bash(do cp:*)",
+      "Bash(cp src/main.tsx \"$dir/src/\")",
+      "Bash(cp src/styles/index.css \"$dir/src/styles/\")",
+      "Bash(cp src/data/projects.ts \"$dir/src/data/\")",
+      "Bash(ls:*)",
+      "Bash(npm install:*)",
+      "Bash(cd:*)",
+      "Bash(rm -rf proto-reflow proto-particles)",
+      "Bash(rm -rf proto-ascii/node_modules)",
+      "Bash(rm -rf proto-ascii)",
+      "Bash(rm -rf proto-ascii/src proto-ascii/node_modules proto-ascii/package.json proto-ascii/vite.config.ts proto-ascii/tsconfig* proto-ascii/index.html proto-ascii/bun.lock)"
+    ]
+  }
+}
